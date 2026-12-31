@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { LearningPath } from '../../../../core/models/learning.model';
 import { apiErrorMessage } from '../../../../core/services/api.service';
@@ -11,6 +11,8 @@ import { CourseBuilderService } from '../../services/course-builder.service';
 @Component({
   selector: 'app-course-builder',
   standalone: false,
+  // Angular 22 defaults to OnPush; Eager + zone.js lets HTTP results render.
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './course-builder.component.html',
   styleUrl: './course-builder.component.css',
 })

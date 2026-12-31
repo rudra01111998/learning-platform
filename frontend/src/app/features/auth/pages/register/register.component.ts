@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { apiErrorMessage } from '../../../../core/services/api.service';
@@ -8,6 +8,8 @@ import { AuthService } from '../../../../core/services/auth.service';
 @Component({
   selector: 'app-register',
   standalone: false,
+  // Angular 22 defaults to OnPush; Eager + zone.js lets HTTP results render.
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './register.component.html',
   styleUrl: './register.component.css',
 })

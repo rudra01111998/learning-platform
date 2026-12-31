@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnChanges } from '@angular/core';
 
 interface ContentBlock {
   kind: 'heading' | 'subheading' | 'paragraph' | 'list' | 'code';
@@ -18,6 +18,8 @@ interface ContentBlock {
 @Component({
   selector: 'app-lesson-content',
   standalone: false,
+  // Angular 22 defaults to OnPush; Eager + zone.js lets HTTP results render.
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './lesson-content.component.html',
   styleUrl: './lesson-content.component.css',
 })

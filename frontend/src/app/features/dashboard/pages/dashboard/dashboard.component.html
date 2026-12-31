@@ -15,7 +15,7 @@
 
   <article class="card">
     <h2>Streak</h2>
-    <p class="big">{{ summary.current_streak_days }} days</p>
+    <p class="big">{{ summary.current_streak_days }} {{ summary.current_streak_days === 1 ? 'day' : 'days' }}</p>
     <app-progress-bar label="Lessons completed" [value]="summary.completion_percent"></app-progress-bar>
     <p>{{ summary.completed_lessons }}/{{ summary.total_lessons }} lessons ·
       {{ summary.passed_submissions }}/{{ summary.total_submissions }} submissions passed</p>
@@ -25,7 +25,7 @@
     <h2>Weak areas</h2>
     <p *ngIf="!summary.weak_areas.length">No weak areas yet. Keep practising.</p>
     <ul>
-      <li *ngFor="let area of summary.weak_areas">
+      <li *ngFor="let area of summary.weak_areas | slice:0:5">
         <strong>{{ area.title }}</strong> — {{ area.suggestion }}
       </li>
     </ul>

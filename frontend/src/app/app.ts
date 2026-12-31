@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { AuthService } from './core/services/auth.service';
@@ -10,6 +10,8 @@ import { AuthService } from './core/services/auth.service';
 @Component({
   selector: 'app-root',
   standalone: false,
+  // Angular 22 defaults to OnPush; Eager + zone.js lets HTTP results render.
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

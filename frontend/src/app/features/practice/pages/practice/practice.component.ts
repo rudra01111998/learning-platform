@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { Exercise, SubmissionFeedback } from '../../../../core/models/learning.model';
@@ -15,6 +15,8 @@ import { PracticeService } from '../../services/practice.service';
 @Component({
   selector: 'app-practice',
   standalone: false,
+  // Angular 22 defaults to OnPush; Eager + zone.js lets HTTP results render.
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './practice.component.html',
   styleUrl: './practice.component.css',
 })

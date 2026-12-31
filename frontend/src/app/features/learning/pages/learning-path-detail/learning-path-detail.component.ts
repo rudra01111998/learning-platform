@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { LearningPath } from '../../../../core/models/learning.model';
@@ -9,6 +9,8 @@ import { LearningService } from '../../services/learning.service';
 @Component({
   selector: 'app-learning-path-detail',
   standalone: false,
+  // Angular 22 defaults to OnPush; Eager + zone.js lets HTTP results render.
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './learning-path-detail.component.html',
   styleUrl: './learning-path-detail.component.css',
 })

@@ -191,8 +191,10 @@ def progress_summary(user, path_slug: str = DEFAULT_PATH_SLUG) -> dict | None:
     submissions = Submission.objects.filter(user=user, exercise__lesson__module__path=path)
     next_lesson = next((lesson for lesson in lessons if lesson.id not in done_ids), None)
     if next_lesson is not None:
+        # Lesson titles may already start with "Week N …"; avoid "Week 1: Week 1 …".
+        prefix = "" if next_lesson.title.lower().startswith("week ") else f"Week {next_lesson.module.week_number}: "
         today_task = (
-            f"Week {next_lesson.module.week_number}: {next_lesson.title} — "
+            f"{prefix}{next_lesson.title} — "
             "read the lesson in the app, then complete its practice exercises."
         )
     elif weak:
