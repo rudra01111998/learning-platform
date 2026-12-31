@@ -33,7 +33,19 @@
 
   <article class="card" *ngIf="selected">
     <h2>{{ selected.title }}</h2>
+    <p *ngIf="selected.lesson_title">
+      <small>
+        From lesson:
+        <a [routerLink]="['/learning/lesson', selected.lesson_id]">{{ selected.lesson_title }}</a>
+      </small>
+    </p>
     <p>{{ selected.prompt }}</p>
+    <p *ngIf="selected.hint">
+      <button type="button" (click)="showHint = !showHint">
+        {{ showHint ? 'Hide hint' : 'Show hint' }}
+      </button>
+    </p>
+    <p class="hint" *ngIf="showHint && selected.hint"><strong>Hint:</strong> {{ selected.hint }}</p>
 
     <h3>Visible test cases</h3>
     <ul>

@@ -24,6 +24,8 @@ class ProgressSummarySerializer(serializers.Serializer):
     passed_submissions = serializers.IntegerField()
     current_streak_days = serializers.IntegerField()
     today_task = serializers.CharField()
+    today_lesson_id = serializers.IntegerField(allow_null=True)
+    today_lesson_title = serializers.CharField(allow_blank=True)
     concepts = ConceptProgressSerializer(many=True)
     weak_areas = ConceptProgressSerializer(many=True)
 

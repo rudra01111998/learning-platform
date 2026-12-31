@@ -1,13 +1,15 @@
-"""Seed Dushyant's AI path, a Node + React sample path and Python exercises.
+"""Seed Dushyant's AI path, a Node + React sample path and Week 1 content.
 
 Run: python manage.py seed_learning_data
 The command is idempotent: running it again updates seed rows instead of
-creating duplicates.
+creating duplicates. Week 1 lessons/exercises live as data in
+``apps.learning.seed_content.week1`` so content stays database-driven and
+other paths can ship their own seed modules.
 """
 from django.core.management.base import BaseCommand
-from django.utils.text import slugify
 
 from apps.learning.models import Concept, LearningPath, Lesson, Module
+from apps.learning.seed_content import week1
 from apps.practice.models import Exercise, ExerciseTestCase
 
 AI_MODULES = [
@@ -33,62 +35,15 @@ NODE_REACT_MODULES = [
     (5, "Full-stack Project", "Build, test and deploy a complete Node + React app."),
 ]
 
-CONCEPTS = [
-    ("python.variables", "Python variables"),
-    ("python.lists", "Python lists"),
-    ("python.dictionaries", "Python dictionaries"),
-    ("python.functions", "Python functions"),
-    ("python.loops", "Python loops"),
-    ("python.strings", "Python strings"),
-    ("python.conditions", "Python conditions"),
-    ("python.json", "JSON in Python"),
-    ("python.exceptions", "Python exceptions"),
-]
-
-EXERCISES = [
-    {
-        "title": "Sum a list of numbers",
-        "prompt": "Write a function `sum_numbers(numbers)` that returns the sum of all numbers in the list. Do not use the built-in `sum()` function.",
-        "starter_code": "def sum_numbers(numbers):\n    # Write your code here\n    pass\n",
-        "difficulty": "easy",
-        "concepts": ["python.lists", "python.functions", "python.loops"],
-        "tests": [("[1, 2, 3]", "6", False, "1 + 2 + 3 = 6"), ("[]", "0", False, "Empty list sum is 0"), ("[-2, 5, 10]", "13", True, "Hidden test")],
-    },
-    {
-        "title": "Count words in a sentence",
-        "prompt": "Write `count_words(sentence)` that returns a dictionary of word counts. Convert words to lowercase.",
-        "starter_code": "def count_words(sentence):\n    counts = {}\n    # Write your code here\n    return counts\n",
-        "difficulty": "easy",
-        "concepts": ["python.dictionaries", "python.strings", "python.loops"],
-        "tests": [("'AI is AI'", "{'ai': 2, 'is': 1}", False, "Lowercase before counting"), ("''", "{}", True, "Hidden test")],
-    },
-    {
-        "title": "Find the largest number",
-        "prompt": "Write `largest(numbers)` that returns the largest number without using `max()`. Return None for an empty list.",
-        "starter_code": "def largest(numbers):\n    # Write your code here\n    pass\n",
-        "difficulty": "easy",
-        "concepts": ["python.lists", "python.conditions", "python.loops"],
-        "tests": [("[3, 9, 4]", "9", False, "9 is largest"), ("[]", "None", False, "No largest value")],
-    },
-    {
-        "title": "Read JSON safely",
-        "prompt": "Write `get_name(data)` that returns data['user']['name'] if present, otherwise returns 'Unknown'. Use safe dictionary access.",
-        "starter_code": "def get_name(data):\n    # Write your code here\n    pass\n",
-        "difficulty": "medium",
-        "concepts": ["python.dictionaries", "python.json", "python.exceptions"],
-        "tests": [("{'user': {'name': 'Dushyant'}}", "Dushyant", False, "Nested dictionary"), ("{}", "Unknown", False, "Missing keys should not crash")],
-    },
-]
-
 
 class Command(BaseCommand):
-    help = "Seed learning paths, lessons, concepts and practice exercises."
+    help = "Seed learning paths, Week 1 lessons, concepts and practice exercises."
 
     def handle(self, *args, **options):
         concepts = {}
-        for key, title in CONCEPTS:
+        for key, title, description in week1.CONCEPTS:
             concepts[key], _ = Concept.objects.update_or_create(
-                key=key, defaults={"title": title, "description": f"Concept: {title}"}
+                key=key, defaults={"title": title, "description": description}
             )
 
         ai_path = self._seed_path(
@@ -108,49 +63,66 @@ class Command(BaseCommand):
             modules=NODE_REACT_MODULES,
         )
 
-        first_lesson = ai_path.modules.order_by("sort_order").first().lessons.first()
-        first_lesson.concepts.set([
-            concepts["python.variables"], concepts["python.lists"],
-            concepts["python.dictionaries"], concepts["python.functions"],
-        ])
-        first_lesson.content_markdown = """# Python Core I
+        lessons = self._seed_week1_lessons(ai_path, concepts)
+        self._seed_week1_exercises(lessons, concepts)
 
-## Goal
-Write small Python programs yourself without copying from AI.
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Seeded learning paths, {len(lessons)} Week 1 lessons and "
+                f"{len(week1.EXERCISES)} practice exercises."
+            )
+        )
 
-## Concepts
-- Variables store values.
-- Lists keep ordered items.
-- Dictionaries store key-value pairs.
-- Functions take input and return output.
+    def _seed_week1_lessons(self, ai_path, concepts):
+        """Create/update the Week 1 lessons by sort order.
 
-## Example
-```python
-def total_price(prices):
-    total = 0
-    for price in prices:
-        total += price
-    return total
-```
+        Keying by (module, sort_order) repurposes the generic Phase 1
+        placeholder lesson as Week 1 Day 1 instead of leaving a duplicate
+        first lesson, and keeps re-runs idempotent.
+        """
+        module = ai_path.modules.get(week_number=1)
+        lessons = {}
+        for item in week1.LESSONS:
+            lesson = (
+                Lesson.objects.filter(module=module, sort_order=item["sort_order"])
+                .order_by("id")
+                .first()
+            )
+            defaults = {
+                "title": item["title"],
+                "summary": item["summary"],
+                "content_markdown": item["content_markdown"],
+                "estimated_minutes": item["estimated_minutes"],
+            }
+            if lesson is None:
+                lesson = Lesson.objects.create(
+                    module=module, sort_order=item["sort_order"], **defaults
+                )
+            else:
+                for field, value in defaults.items():
+                    setattr(lesson, field, value)
+                lesson.save(update_fields=[*defaults, "updated_at"])
+            lesson.concepts.set([concepts[key] for key in item["concepts"]])
+            lessons[item["sort_order"]] = lesson
+        return lessons
 
-## Practice
-Complete the linked exercises. If you get stuck, read the error, try for 25 minutes, then ask for a hint.
-"""
-        first_lesson.save(update_fields=["content_markdown"])
-
-        for item in EXERCISES:
+    def _seed_week1_exercises(self, lessons, concepts):
+        for item in week1.EXERCISES:
             exercise, _ = Exercise.objects.update_or_create(
                 title=item["title"],
                 defaults={
-                    "lesson": first_lesson,
+                    "lesson": lessons[item["lesson_sort_order"]],
                     "prompt": item["prompt"],
                     "language": "python",
                     "starter_code": item["starter_code"],
+                    "hint": item["hint"],
                     "difficulty": item["difficulty"],
                 },
             )
             exercise.concepts.set([concepts[key] for key in item["concepts"]])
+            seeded_inputs = []
             for input_data, expected, hidden, explanation in item["tests"]:
+                seeded_inputs.append(input_data)
                 ExerciseTestCase.objects.update_or_create(
                     exercise=exercise,
                     input_data=input_data,
@@ -160,8 +132,9 @@ Complete the linked exercises. If you get stuck, read the error, try for 25 minu
                         "explanation": explanation,
                     },
                 )
-
-        self.stdout.write(self.style.SUCCESS("Seeded learning paths and practice exercises."))
+            # Remove stale seed test cases if the content module changed a
+            # test input, so re-seeding converges instead of accumulating.
+            exercise.test_cases.exclude(input_data__in=seeded_inputs).delete()
 
     def _seed_path(self, slug, title, description, level, weeks, modules):
         path, _ = LearningPath.objects.update_or_create(
@@ -184,18 +157,24 @@ Complete the linked exercises. If you get stuck, read the error, try for 25 minu
                     "sort_order": week,
                 },
             )
-            Lesson.objects.update_or_create(
-                module=module,
-                title=f"Start here: {module_title}",
-                defaults={
-                    "summary": module_description,
-                    "content_markdown": (
+            # Generic starter lesson per module, keyed by sort_order so the
+            # Week 1 seeding above can repurpose the first one in place.
+            lesson = (
+                Lesson.objects.filter(module=module, sort_order=1)
+                .order_by("id")
+                .first()
+            )
+            if lesson is None:
+                Lesson.objects.create(
+                    module=module,
+                    title=f"Start here: {module_title}",
+                    summary=module_description,
+                    content_markdown=(
                         f"# {module_title}\n\n{module_description}\n\n"
                         "Learn inside the app, then complete the linked practice task. "
                         "Write code yourself first; use hints before solutions."
                     ),
-                    "estimated_minutes": 45,
-                    "sort_order": 1,
-                },
-            )
+                    estimated_minutes=45,
+                    sort_order=1,
+                )
         return path

@@ -1,4 +1,10 @@
 /** Data shapes shared by frontend features. They match Django API responses. */
+export interface LessonExercise {
+  id: number;
+  title: string;
+  difficulty: string;
+}
+
 export interface Lesson {
   id: number;
   title: string;
@@ -6,6 +12,7 @@ export interface Lesson {
   content_markdown: string;
   estimated_minutes: number;
   concept_keys: string[];
+  exercises: LessonExercise[];
 }
 
 export interface LearningModule {
@@ -32,7 +39,10 @@ export interface Exercise {
   prompt: string;
   language: string;
   starter_code: string;
+  hint: string;
   difficulty: string;
+  lesson_id: number | null;
+  lesson_title: string;
   concept_keys: string[];
   test_cases: Array<{
     input_data: string;
@@ -91,6 +101,8 @@ export interface ProgressSummary {
   passed_submissions: number;
   current_streak_days: number;
   today_task: string;
+  today_lesson_id: number | null;
+  today_lesson_title: string;
   concepts: ConceptProgress[];
   weak_areas: ConceptProgress[];
 }

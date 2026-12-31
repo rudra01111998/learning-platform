@@ -14,10 +14,16 @@ class ExerciseTestCaseSerializer(serializers.ModelSerializer):
 class ExerciseSerializer(serializers.ModelSerializer):
     concept_keys = serializers.SerializerMethodField()
     test_cases = serializers.SerializerMethodField()
+    lesson_id = serializers.IntegerField(source="lesson.id", read_only=True, default=None)
+    lesson_title = serializers.CharField(source="lesson.title", read_only=True, default="")
 
     class Meta:
         model = Exercise
-        fields = ["id", "title", "prompt", "language", "starter_code", "difficulty", "concept_keys", "test_cases"]
+        fields = [
+            "id", "title", "prompt", "language", "starter_code", "hint",
+            "difficulty", "concept_keys", "test_cases",
+            "lesson_id", "lesson_title",
+        ]
 
     def get_concept_keys(self, exercise):
         return list(exercise.concepts.values_list("key", flat=True))

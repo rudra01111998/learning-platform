@@ -4,7 +4,7 @@ from apps.practice.models import Exercise, Submission
 
 
 def exercises():
-    return Exercise.objects.prefetch_related("concepts", "test_cases").order_by("id")
+    return Exercise.objects.select_related("lesson").prefetch_related("concepts", "test_cases").order_by("lesson__module__week_number", "lesson__sort_order", "id")
 
 
 def exercise_by_id(exercise_id: int):

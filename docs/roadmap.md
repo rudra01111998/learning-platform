@@ -14,10 +14,12 @@
 - Django practice flow calls the runner over HTTP; graceful `queued` submissions when it is unavailable. **Done.**
 - Enrolments, lesson completion, submission history and weak-area calculation from real per-user data. **Done.**
 - Removed frontend demo-login and seed-data fallbacks; clear API error handling. **Done.**
-- Still to do: email verification, password reset, refresh-token rotation/blacklisting, rate limiting, builder/admin permissions for course-builder writes, and seeding Dushyant's full Week 1–4 lessons/exercises.
+- Still to do: email verification, password reset, refresh-token rotation/blacklisting, rate limiting, builder/admin permissions for course-builder writes, and seeding Dushyant's Week 2–4 lessons/exercises (Week 1 done in Phase 3).
 
 ## Phase 3 — Learning experience
-- Rich lesson rendering, diagrams, quizzes and spaced revision.
+- Week 1 core-Python content seeded as data: 8 lessons (variables/types/input-output, conditions, loops, functions, strings, lists/tuples/sets, dictionaries, debugging) and 18 exercises with hints and visible + hidden tests, mapped to lessons and concepts. **Done.**
+- Safe lesson rendering (headings, lists, code blocks; no innerHTML), lesson-to-exercise links, exercise hints, and dashboard today's task opening Week 1 Day 1. **Done.**
+- Still to do: Weeks 2-12 lesson/exercise content, diagrams, quizzes and spaced revision.
 - Weak-area recommendations and weekly review.
 - Course-builder CRUD for paths/modules/lessons/exercises.
 - JavaScript/TypeScript code runner for Node + React learners, same isolation rules.
@@ -35,6 +37,6 @@
 
 ## Content plan for Dushyant's AI path
 
-- Weeks 1–4: core Python, APIs/data, ML revision.
+- Week 1: core Python lessons/exercises seeded. Weeks 2–4: Python core II, APIs/data, ML revision (content to seed).
 - Weeks 5–8: ANN/CNN/RNN, YOLO improvement, LLM APIs, RAG from scratch.
 - Weeks 9–12: advanced/agentic RAG, context engineering, MCP, evals, deployment, portfolio and applications.

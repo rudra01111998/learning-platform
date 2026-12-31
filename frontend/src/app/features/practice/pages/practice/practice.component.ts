@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 import { Exercise, SubmissionFeedback } from '../../../../core/models/learning.model';
 import { apiErrorMessage } from '../../../../core/services/api.service';
@@ -26,15 +27,20 @@ export class PracticeComponent implements OnInit {
   loading = true;
   submitting = false;
   error = '';
+  showHint = false;
 
-  constructor(private readonly practice: PracticeService) {}
+  constructor(
+    private readonly practice: PracticeService,
+    private readonly route: ActivatedRoute,
+  ) {}
 
   ngOnInit(): void {
     this.practice.exercises().subscribe({
       next: (exercises) => {
         this.exercises = exercises;
         this.loading = false;
-        this.select(exercises[0]);
+        const requestedId = Number(this.route.snapshot.queryParamMap.get('exercise'));
+        this.select(exercises.find((item) => item.id === requestedId) ?? exercises[0]);
       },
       error: (error: unknown) => {
         this.error = apiErrorMessage(error, 'Could not load exercises.');
@@ -49,6 +55,7 @@ export class PracticeComponent implements OnInit {
     this.code = exercise.starter_code;
     this.feedback = null;
     this.error = '';
+    this.showHint = false;
     this.loadHistory(exercise.id);
   }
 

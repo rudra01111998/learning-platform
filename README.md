@@ -2,7 +2,7 @@
 
 A dynamic learning platform for Dushyant and other learners. One person can follow an AI path, another person can create a Node + React path. The aim is to learn, practise, get feedback, see weak areas and receive reminders in one place — on web and mobile.
 
-> Status: Phase 2 — real accounts, persistent progress and an isolated Python code runner. Not deployed yet; not production-hardened.
+> Status: Phase 3 — Week 1 core-Python lessons and exercises are seeded, on top of real accounts, persistent progress and an isolated Python code runner. Not deployed yet; not production-hardened.
 
 ## What is included now
 
@@ -10,6 +10,7 @@ A dynamic learning platform for Dushyant and other learners. One person can foll
 - Login/register always use the Django JWT APIs — there is **no demo-login fallback** and no frontend seed-data fallback. If the backend is down or credentials are wrong, the learner sees a clear error.
 - Django + Django REST Framework backend with modular apps and clean layers: routes (`urls.py`), controllers/views, serializers, models, services, selectors, permissions and tests.
 - Seed learning paths: Dushyant's 12-week AI path and a sample Node + React path (seed command is idempotent).
+- **Week 1 content is ready to learn from today**: 8 database-seeded core-Python lessons (variables/types/input-output, conditions, loops, functions, strings, lists/tuples/sets, dictionaries, debugging syntax vs logic errors) with simple-English explanations, examples, common mistakes and small tasks, plus 18 practice exercises mapped to lessons/concepts with starter code, hints and visible + hidden tests. Lesson pages render formatted content with code blocks and link straight to their exercises; the dashboard's today's task opens Week 1 Day 1 for a new learner.
 - **Isolated code runner** (`code-runner/`): a separate standard-library-only Python service. Django sends code + visible/hidden tests over HTTP; the runner executes in a child process with timeout, resource limits, minimal environment, temporary directory and truncated output, and returns syntax / logic / runtime / timeout / passed feedback with per-test results and hints. Learner code never runs inside Django.
 - **Persistent per-user progress**: enrolments, lesson completion, submission history, rolling concept scores, weak areas, streak and today's task — all calculated from real database rows, not demo data.
 - Docker Compose for PostgreSQL, Redis, Django backend, Angular frontend and the hardened code-runner container (internal-only network, read-only filesystem, dropped capabilities, CPU/memory/pid limits).
@@ -98,7 +99,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:4200, register an account, enrol in the AI path, read a lesson, mark it complete and practise.
+Open http://localhost:4200, register an account, enrol in the AI path, and start with the dashboard's today's task: **Week 1 Day 1: Variables, Types and Input/Output**. Read the lesson in the app, do its linked exercises (Greet the user, Age next year), mark the lesson complete, and continue lesson by lesson — no other websites needed for Week 1.
 
 > Manual runner note: locally the runner executes code in a restricted child process, but still as your OS user. That is a development-only isolation level. The Docker Compose setup is the production-shaped path; a public deployment needs a stronger sandbox (see `docs/code-runner-security.md`).
 

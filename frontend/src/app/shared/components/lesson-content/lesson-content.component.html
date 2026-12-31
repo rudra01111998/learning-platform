@@ -1,0 +1,9 @@
+<ng-container *ngFor="let block of blocks">
+  <h2 *ngIf="block.kind === 'heading'">{{ block.text }}</h2>
+  <h3 *ngIf="block.kind === 'subheading'">{{ block.text }}</h3>
+  <p *ngIf="block.kind === 'paragraph'">{{ block.text }}</p>
+  <ul *ngIf="block.kind === 'list'">
+    <li *ngFor="let item of block.items">{{ item }}</li>
+  </ul>
+  <pre *ngIf="block.kind === 'code'"><code>{{ block.text }}</code></pre>
+</ng-container>

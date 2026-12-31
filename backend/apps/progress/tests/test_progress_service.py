@@ -38,10 +38,13 @@ class PersistentProgressTests(TestCase):
         summary = progress_summary(self.user)
         self.assertFalse(summary["enrolled"])
         self.assertEqual(summary["completed_lessons"], 0)
-        self.assertEqual(summary["total_lessons"], 12)
+        self.assertEqual(summary["total_lessons"], 19)  # 8 Week 1 lessons + 11 module starters
         self.assertEqual(summary["completion_percent"], 0.0)
         self.assertEqual(summary["current_streak_days"], 0)
         self.assertTrue(all(c["attempts"] == 0 for c in summary["concepts"]))
+        # Today's task points at Week 1 Day 1 for a fresh learner.
+        self.assertIn("Week 1 Day 1", summary["today_task"])
+        self.assertIsNotNone(summary["today_lesson_id"])
 
     def test_enrol_and_complete_lesson_via_api(self):
         enrol = self.client.post(

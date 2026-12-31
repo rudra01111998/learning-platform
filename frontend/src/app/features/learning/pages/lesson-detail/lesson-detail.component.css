@@ -1,3 +1,4 @@
 .lesson { background: white; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 8px 24px rgb(0 0 0 / 7%); }
-pre { white-space: pre-wrap; font-family: inherit; line-height: 1.65; background: #f8fafc; padding: 1rem; border-radius: 0.75rem; }
 a { color: #14532d; font-weight: 700; }
+.exercises { line-height: 1.9; padding-left: 1.25rem; }
+button { margin-top: 1rem; }

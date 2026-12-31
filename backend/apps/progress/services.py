@@ -210,6 +210,8 @@ def progress_summary(user, path_slug: str = DEFAULT_PATH_SLUG) -> dict | None:
         "passed_submissions": submissions.filter(feedback_kind="passed").count(),
         "current_streak_days": _current_streak_days(user),
         "today_task": today_task,
+        "today_lesson_id": next_lesson.id if next_lesson is not None else None,
+        "today_lesson_title": next_lesson.title if next_lesson is not None else "",
         "concepts": concepts,
         "weak_areas": weak,
     }

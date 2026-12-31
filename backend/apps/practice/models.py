@@ -12,6 +12,9 @@ class Exercise(TimeStampedModel):
     prompt = models.TextField()
     language = models.CharField(max_length=32, default="python")
     starter_code = models.TextField(blank=True)
+    # Learner-facing hint, shown on request in the practice UI. It should
+    # nudge toward the idea, never contain the full solution.
+    hint = models.TextField(blank=True)
     difficulty = models.CharField(max_length=32, default="easy")
     concepts = models.ManyToManyField(Concept, blank=True, related_name="exercises")
 

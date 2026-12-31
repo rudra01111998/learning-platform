@@ -4,10 +4,21 @@
   <app-page-header [title]="lesson.title" [subtitle]="lesson.summary"></app-page-header>
   <p><strong>Time:</strong> {{ lesson.estimated_minutes }} minutes</p>
   <p *ngIf="lesson.concept_keys.length"><strong>Concepts:</strong> {{ lesson.concept_keys.join(', ') }}</p>
-  <pre>{{ lesson.content_markdown }}</pre>
+  <app-lesson-content [markdown]="lesson.content_markdown"></app-lesson-content>
   <button type="button" (click)="complete()" [disabled]="completing">
     {{ completing ? 'Saving…' : 'Mark lesson complete' }}
   </button>
   <p class="notice" *ngIf="message">{{ message }}</p>
-  <p><a routerLink="/practice">Practise this lesson</a></p>
+  <section *ngIf="lesson.exercises.length">
+    <h3>Practise this lesson</h3>
+    <ul class="exercises">
+      <li *ngFor="let exercise of lesson.exercises">
+        <a [routerLink]="['/practice']" [queryParams]="{ exercise: exercise.id }">
+          {{ exercise.title }}
+        </a>
+        <small> · {{ exercise.difficulty }}</small>
+      </li>
+    </ul>
+  </section>
+  <p *ngIf="!lesson.exercises.length"><a routerLink="/practice">Go to practice</a></p>
 </article>
