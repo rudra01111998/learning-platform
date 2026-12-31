@@ -1,0 +1,4 @@
+.progress-wrap { margin: 0.75rem 0; }
+.progress-label { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.35rem; }
+.track { height: 0.7rem; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: #15803d; border-radius: 999px; transition: width 200ms ease; }

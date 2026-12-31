@@ -1,0 +1,36 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: #14532d;
+  color: white;
+}
+.brand { color: white; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.desktop-nav { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+.desktop-nav a, .account a { color: #dcfce7; text-decoration: none; font-weight: 600; }
+.desktop-nav a.active { color: white; text-decoration: underline; text-underline-offset: 0.25rem; }
+.account { display: flex; align-items: center; gap: 0.75rem; white-space: nowrap; }
+.account button { border: 1px solid #bbf7d0; background: transparent; color: white; border-radius: 999px; padding: 0.35rem 0.7rem; cursor: pointer; }
+.page { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 6rem; }
+.mobile-nav { display: none; }
+@media (max-width: 820px) {
+  .desktop-nav, .account span { display: none; }
+  .mobile-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: white;
+    border-top: 1px solid #e5e7eb;
+  }
+  .mobile-nav a { padding: 0.8rem 0.25rem; text-align: center; color: #334155; text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+  .mobile-nav a.active { color: #14532d; background: #dcfce7; }
+}

@@ -1,0 +1,6 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; align-items: start; }
+.card { background: white; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 8px 24px rgb(0 0 0 / 7%); }
+label { display: block; margin-bottom: 1rem; font-weight: 600; }
+input, textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 0.35rem; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 0.6rem; }
+button { padding: 0.75rem 1rem; border: 0; border-radius: 0.6rem; background: #14532d; color: white; font-weight: 700; }
+a { color: #14532d; font-weight: 700; }

@@ -1,0 +1,10 @@
+<section class="auth-card">
+  <app-page-header title="Welcome back" subtitle="Log in to continue today's learning task."></app-page-header>
+  <form (ngSubmit)="submit()">
+    <label>Email <input type="email" name="email" [(ngModel)]="email" required autocomplete="email" /></label>
+    <label>Password <input type="password" name="password" [(ngModel)]="password" required autocomplete="current-password" /></label>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <button type="submit" [disabled]="loading">{{ loading ? 'Logging in…' : 'Log in' }}</button>
+  </form>
+  <p>New learner? <a routerLink="/auth/register">Create account</a></p>
+</section>

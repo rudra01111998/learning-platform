@@ -1,0 +1,13 @@
+.layout { display: grid; grid-template-columns: minmax(14rem, 20rem) 1fr; gap: 1rem; align-items: start; }
+.card { background: white; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 8px 24px rgb(0 0 0 / 7%); }
+.exercise-button { display: block; width: 100%; text-align: left; margin-bottom: 0.6rem; padding: 0.8rem; border: 1px solid #d1d5db; border-radius: 0.7rem; background: #f8fafc; cursor: pointer; }
+.exercise-button.active { border-color: #15803d; background: #dcfce7; }
+.exercise-button small { display: block; margin-top: 0.25rem; color: #52616b; }
+.editor-label { display: block; font-weight: 700; margin: 1rem 0 0.4rem; }
+textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; line-height: 1.5; padding: 1rem; border-radius: 0.75rem; border: 1px solid #94a3b8; background: #0f172a; color: #e2e8f0; }
+.submit { margin-top: 1rem; padding: 0.8rem 1.2rem; border: 0; border-radius: 0.6rem; background: #14532d; color: white; font-weight: 700; }
+.feedback { margin-top: 1rem; padding: 1rem; border-radius: 0.75rem; background: #fef9c3; }
+.feedback[data-kind='syntax'], .feedback[data-kind='runtime'] { background: #fee2e2; }
+.feedback[data-kind='logic'] { background: #ffedd5; }
+.feedback[data-kind='passed'] { background: #dcfce7; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }

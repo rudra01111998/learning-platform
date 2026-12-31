@@ -1,0 +1,25 @@
+<app-page-header title="Progress" subtitle="See what is strong, what is weak and what to practise next."></app-page-header>
+
+<p *ngIf="loading">Loading your progress…</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+
+<section class="card" *ngIf="summary">
+  <app-progress-bar label="Lessons completed" [value]="summary.completion_percent"></app-progress-bar>
+  <p>{{ summary.completed_lessons }}/{{ summary.total_lessons }} lessons ·
+    {{ summary.total_submissions }} submissions ({{ summary.passed_submissions }} passed) ·
+    {{ summary.current_streak_days }}-day streak</p>
+  <p *ngIf="!summary.enrolled">You are not enrolled in this path yet. Open the path and enrol to track it properly.</p>
+  <p><strong>Today:</strong> {{ summary.today_task }}</p>
+
+  <h2>Concept progress</h2>
+  <p *ngIf="!summary.concepts.length">No concepts are linked to this path yet.</p>
+  <article class="concept" *ngFor="let concept of summary.concepts">
+    <div>
+      <strong>{{ concept.title }}</strong>
+      <span class="status">{{ concept.status }}</span>
+      <p>{{ concept.suggestion }}</p>
+      <p>{{ concept.attempts }} attempt(s)</p>
+    </div>
+    <app-progress-bar [label]="concept.concept_key" [value]="concept.score"></app-progress-bar>
+  </article>
+</section>

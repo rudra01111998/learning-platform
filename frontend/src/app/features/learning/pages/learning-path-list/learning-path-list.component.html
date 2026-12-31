@@ -1,0 +1,12 @@
+<app-page-header title="Learning paths" subtitle="Paths are dynamic data. AI and Node + React use the same screens."></app-page-header>
+<p *ngIf="loading">Loading learning paths…</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+<p *ngIf="!loading && !error && !paths.length">No learning paths yet. Seed data or create one in the course builder.</p>
+<section class="grid">
+  <article class="card" *ngFor="let path of paths">
+    <h2>{{ path.title }}</h2>
+    <p>{{ path.description }}</p>
+    <p><strong>{{ path.estimated_weeks }} weeks</strong> · {{ path.level }}</p>
+    <a [routerLink]="['/learning', path.slug]">Open path</a>
+  </article>
+</section>

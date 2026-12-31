@@ -1,0 +1,28 @@
+<header class="topbar">
+  <a class="brand" routerLink="/dashboard">Learning Platform</a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/learning" routerLinkActive="active">Learning</a>
+    <a routerLink="/practice" routerLinkActive="active">Practice</a>
+    <a routerLink="/progress" routerLinkActive="active">Progress</a>
+    <a routerLink="/reminders" routerLinkActive="active">Reminders</a>
+    <a routerLink="/course-builder" routerLinkActive="active">Course Builder</a>
+  </nav>
+  <div class="account">
+    <span *ngIf="auth.currentUser() as user">{{ user.name }}</span>
+    <button type="button" *ngIf="auth.isLoggedIn()" (click)="logout()">Log out</button>
+    <a *ngIf="!auth.isLoggedIn()" routerLink="/auth/login">Log in</a>
+  </div>
+</header>
+
+<main class="page">
+  <router-outlet></router-outlet>
+</main>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <a routerLink="/dashboard" routerLinkActive="active">Home</a>
+  <a routerLink="/learning" routerLinkActive="active">Learn</a>
+  <a routerLink="/practice" routerLinkActive="active">Code</a>
+  <a routerLink="/progress" routerLinkActive="active">Progress</a>
+  <a routerLink="/reminders" routerLinkActive="active">Remind</a>
+</nav>

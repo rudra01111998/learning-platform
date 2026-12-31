@@ -1,0 +1,90 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-learning_platform}
+      POSTGRES_USER: ${POSTGRES_USER:-learning}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-learning_local_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  # Isolated sandbox for learner code. It only joins the internal runner
+  # network (no internet, no database, no host ports) and runs hardened:
+  # read-only filesystem, dropped capabilities, CPU/memory/pid limits.
+  # Only the backend can reach it, over HTTP with a shared token.
+  code-runner:
+    build:
+      context: ./code-runner
+    environment:
+      CODE_RUNNER_TOKEN: ${CODE_RUNNER_TOKEN:-change-me-local-development-only}
+      CODE_RUNNER_PORT: "8001"
+    networks:
+      - runner-net
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://learning:learning_local_password@postgres:5432/learning_platform}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-change-me-local-development-only}
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:4200}
+      CODE_RUNNER_URL: http://code-runner:8001
+      CODE_RUNNER_TOKEN: ${CODE_RUNNER_TOKEN:-change-me-local-development-only}
+      CODE_RUNNER_TIMEOUT_SECONDS: ${CODE_RUNNER_TIMEOUT_SECONDS:-2}
+    ports:
+      - "8000:8000"
+    networks:
+      - default
+      - runner-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      code-runner:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+networks:
+  # Internal-only: containers on this network have no internet access.
+  runner-net:
+    internal: true
+
+volumes:
+  postgres-data:
+  redis-data:

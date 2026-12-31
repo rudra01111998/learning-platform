@@ -1,0 +1,16 @@
+{
+  "name": "Learning Platform",
+  "short_name": "Learn",
+  "description": "Learn, practise, track weak areas and get reminders in one place.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14532d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

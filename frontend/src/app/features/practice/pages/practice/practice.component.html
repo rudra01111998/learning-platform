@@ -1,0 +1,79 @@
+<app-page-header
+  title="Practice"
+  subtitle="Write code here. Feedback separates syntax, logic, runtime, timeout and passed results."
+></app-page-header>
+
+<p *ngIf="loading">Loading exercises…</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+<p *ngIf="!loading && !error && !exercises.length">No exercises yet. Seed learning data on the backend first.</p>
+
+<section class="layout" *ngIf="exercises.length">
+  <aside class="card">
+    <h2>Exercises</h2>
+    <button
+      type="button"
+      class="exercise-button"
+      *ngFor="let exercise of exercises"
+      [class.active]="selected?.id === exercise.id"
+      (click)="select(exercise)"
+    >
+      {{ exercise.title }}
+      <small>{{ exercise.difficulty }} · {{ exercise.concept_keys.join(', ') }}</small>
+    </button>
+
+    <h3>Your attempts</h3>
+    <p *ngIf="!history.length">No attempts for this exercise yet.</p>
+    <ul>
+      <li *ngFor="let attempt of history">
+        {{ attempt.feedback_kind }} · {{ attempt.passed_tests }}/{{ attempt.total_tests }} tests ·
+        {{ attempt.created_at | date: 'short' }}
+      </li>
+    </ul>
+  </aside>
+
+  <article class="card" *ngIf="selected">
+    <h2>{{ selected.title }}</h2>
+    <p>{{ selected.prompt }}</p>
+
+    <h3>Visible test cases</h3>
+    <ul>
+      <li *ngFor="let test of selected.test_cases">
+        Input: <code>{{ test.input_data }}</code> → Expected: <code>{{ test.expected_output }}</code>
+      </li>
+    </ul>
+    <p><small>Hidden test cases also run, so hard-coding visible answers will not pass.</small></p>
+
+    <label class="editor-label" for="code-editor">Your code</label>
+    <textarea id="code-editor" [(ngModel)]="code" rows="16" spellcheck="false"></textarea>
+
+    <button type="button" class="submit" (click)="submit()" [disabled]="submitting">
+      {{ submitting ? 'Checking…' : 'Check code' }}
+    </button>
+
+    <section class="feedback" *ngIf="feedback" [attr.data-kind]="feedback.feedback_kind">
+      <h3>Feedback: {{ feedback.feedback_kind }}</h3>
+      <p>{{ feedback.message }}</p>
+      <p *ngIf="feedback.line_number">Line: {{ feedback.line_number }}</p>
+      <p *ngIf="feedback.hint"><strong>Hint:</strong> {{ feedback.hint }}</p>
+      <p *ngIf="feedback.total_tests">
+        Tests passed: {{ feedback.passed_tests }}/{{ feedback.total_tests }}
+        (score {{ feedback.score }}%)
+      </p>
+
+      <ul *ngIf="feedback.test_results.length">
+        <li *ngFor="let result of feedback.test_results">
+          <strong>Test {{ result.index + 1 }}:</strong> {{ result.status }}
+          <span *ngIf="result.is_hidden">(hidden)</span>
+          <span *ngIf="!result.is_hidden && result.status !== 'passed'">
+            — input <code>{{ result.input_data }}</code>,
+            expected <code>{{ result.expected_output }}</code>,
+            got <code>{{ result.actual_output }}</code>
+          </span>
+          <span *ngIf="result.error"> — {{ result.error }}</span>
+        </li>
+      </ul>
+
+      <pre *ngIf="feedback.stdout">{{ feedback.stdout }}</pre>
+    </section>
+  </article>
+</section>

@@ -1,0 +1,13 @@
+<p *ngIf="loading">Loading lesson…</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+<article class="lesson" *ngIf="lesson">
+  <app-page-header [title]="lesson.title" [subtitle]="lesson.summary"></app-page-header>
+  <p><strong>Time:</strong> {{ lesson.estimated_minutes }} minutes</p>
+  <p *ngIf="lesson.concept_keys.length"><strong>Concepts:</strong> {{ lesson.concept_keys.join(', ') }}</p>
+  <pre>{{ lesson.content_markdown }}</pre>
+  <button type="button" (click)="complete()" [disabled]="completing">
+    {{ completing ? 'Saving…' : 'Mark lesson complete' }}
+  </button>
+  <p class="notice" *ngIf="message">{{ message }}</p>
+  <p><a routerLink="/practice">Practise this lesson</a></p>
+</article>

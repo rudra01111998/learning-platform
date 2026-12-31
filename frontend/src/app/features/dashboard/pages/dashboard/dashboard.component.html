@@ -1,0 +1,31 @@
+<app-page-header title="Dashboard" subtitle="Your learning follow-up for today."></app-page-header>
+
+<p *ngIf="loading">Loading your progress…</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+
+<section class="grid" *ngIf="summary">
+  <article class="card highlight">
+    <h2>Today's task</h2>
+    <p>{{ summary.today_task }}</p>
+    <a routerLink="/practice">Start practice</a>
+  </article>
+
+  <article class="card">
+    <h2>Streak</h2>
+    <p class="big">{{ summary.current_streak_days }} days</p>
+    <app-progress-bar label="Lessons completed" [value]="summary.completion_percent"></app-progress-bar>
+    <p>{{ summary.completed_lessons }}/{{ summary.total_lessons }} lessons ·
+      {{ summary.passed_submissions }}/{{ summary.total_submissions }} submissions passed</p>
+  </article>
+
+  <article class="card">
+    <h2>Weak areas</h2>
+    <p *ngIf="!summary.weak_areas.length">No weak areas yet. Keep practising.</p>
+    <ul>
+      <li *ngFor="let area of summary.weak_areas">
+        <strong>{{ area.title }}</strong> — {{ area.suggestion }}
+      </li>
+    </ul>
+    <a routerLink="/progress">See full progress</a>
+  </article>
+</section>

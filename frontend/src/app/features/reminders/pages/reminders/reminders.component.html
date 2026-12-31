@@ -1,0 +1,28 @@
+<app-page-header title="Reminders" subtitle="Set learning reminders for after office hours."></app-page-header>
+
+<p *ngIf="loading">Loading reminders…</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+
+<section class="grid">
+  <article class="card">
+    <h2>Your reminders</h2>
+    <p *ngIf="!loading && !reminders.length">No reminders yet. Add your first one.</p>
+    <ul>
+      <li *ngFor="let reminder of reminders">
+        <strong>{{ reminder.title }}</strong><br />
+        {{ reminder.days_of_week.join(', ') }} at {{ reminder.time_local }} {{ reminder.timezone }}
+      </li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>Add reminder</h2>
+    <form (ngSubmit)="add()">
+      <label>Title <input name="title" [(ngModel)]="title" required /></label>
+      <label>Days <input name="days" [(ngModel)]="daysText" /></label>
+      <label>Time <input type="time" name="time" [(ngModel)]="timeLocal" required /></label>
+      <button type="submit" [disabled]="saving">{{ saving ? 'Saving…' : 'Save reminder' }}</button>
+    </form>
+    <p class="notice" *ngIf="message">{{ message }}</p>
+  </article>
+</section>

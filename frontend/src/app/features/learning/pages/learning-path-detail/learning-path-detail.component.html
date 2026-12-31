@@ -1,0 +1,19 @@
+<p *ngIf="loading">Loading path…</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+<ng-container *ngIf="path">
+  <app-page-header [title]="path.title" [subtitle]="path.description"></app-page-header>
+  <button type="button" (click)="enrol()" [disabled]="enrolling">
+    {{ enrolling ? 'Enrolling…' : 'Enrol in this path' }}
+  </button>
+  <p class="notice" *ngIf="message">{{ message }}</p>
+  <section class="module" *ngFor="let module of path.modules">
+    <h2>Week {{ module.week_number }}: {{ module.title }}</h2>
+    <p>{{ module.description }}</p>
+    <ul>
+      <li *ngFor="let lesson of module.lessons">
+        <a [routerLink]="['/learning/lesson', lesson.id]">{{ lesson.title }}</a>
+        <span> · {{ lesson.estimated_minutes }} min</span>
+      </li>
+    </ul>
+  </section>
+</ng-container>

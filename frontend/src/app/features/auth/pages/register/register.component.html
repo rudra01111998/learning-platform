@@ -1,0 +1,11 @@
+<section class="auth-card">
+  <app-page-header title="Create account" subtitle="Start your own dynamic learning path."></app-page-header>
+  <form (ngSubmit)="submit()">
+    <label>Name <input name="name" [(ngModel)]="name" required autocomplete="name" /></label>
+    <label>Email <input type="email" name="email" [(ngModel)]="email" required autocomplete="email" /></label>
+    <label>Password <input type="password" name="password" [(ngModel)]="password" required minlength="8" autocomplete="new-password" /></label>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <button type="submit" [disabled]="loading">{{ loading ? 'Creating…' : 'Create account' }}</button>
+  </form>
+  <p>Already registered? <a routerLink="/auth/login">Log in</a></p>
+</section>

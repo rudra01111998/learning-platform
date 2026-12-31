@@ -1,0 +1,27 @@
+<app-page-header
+  title="Course builder"
+  subtitle="Create a dynamic learning path. Example: AI for Dushyant, Node + React for another learner."
+></app-page-header>
+
+<section class="grid">
+  <article class="card">
+    <form (ngSubmit)="create()">
+      <label>Path title <input name="title" [(ngModel)]="title" required /></label>
+      <label>Description <textarea name="description" [(ngModel)]="description" rows="3"></textarea></label>
+      <label>Level <input name="level" [(ngModel)]="level" /></label>
+      <label>Estimated weeks <input type="number" name="weeks" [(ngModel)]="estimatedWeeks" min="1" /></label>
+      <label>Modules, one per line <textarea name="modules" [(ngModel)]="modulesText" rows="6"></textarea></label>
+      <button type="submit" [disabled]="saving">{{ saving ? 'Creating…' : 'Create path' }}</button>
+    </form>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </article>
+
+  <article class="card" *ngIf="created">
+    <h2>Created: {{ created.title }}</h2>
+    <p>{{ created.description }}</p>
+    <ol>
+      <li *ngFor="let module of created.modules">Week {{ module.week_number }}: {{ module.title }}</li>
+    </ol>
+    <a routerLink="/learning">View learning paths</a>
+  </article>
+</section>
