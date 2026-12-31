@@ -13,7 +13,7 @@ from django.core.management import call_command
 from django.test import TestCase
 
 from apps.learning.models import LearningPath, Lesson
-from apps.learning.seed_content import week1
+from apps.learning.seed_content import week1, week2
 from apps.practice.models import Exercise
 
 
@@ -90,7 +90,10 @@ class Week1SeedContentTests(TestCase):
             self.assertIn("## Small task", lesson.content_markdown)
             self.assertTrue(lesson.exercises.exists(), lesson.title)
 
-        self.assertEqual(Exercise.objects.count(), len(week1.EXERCISES))
+        self.assertEqual(
+            Exercise.objects.count(),
+            len(week1.EXERCISES) + len(week2.EXERCISES),
+        )
         for exercise in Exercise.objects.all():
             self.assertTrue(exercise.hint, exercise.title)
             self.assertIsNotNone(exercise.lesson, exercise.title)

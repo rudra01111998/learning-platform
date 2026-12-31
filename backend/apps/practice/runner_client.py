@@ -7,6 +7,7 @@ and returns its structured feedback. Any connection problem raises
 submission instead of failing the request.
 """
 
+import ast
 import json
 import urllib.error
 import urllib.request
@@ -60,9 +61,18 @@ def run_code_via_runner(code: str, exercise) -> dict:
 
 
 def _function_name_from_starter(starter_code: str):
-    """First ``def name(`` in the starter code names the exercise function."""
-    for line in (starter_code or "").splitlines():
-        stripped = line.strip()
-        if stripped.startswith("def ") and "(" in stripped:
-            return stripped[4:].split("(", 1)[0].strip() or None
-    return None
+    """Last top-level ``def`` in the starter code names the exercise function.
+
+    Week 2 starters define classes first (with ``__init__`` and other
+    methods) and the exercise function last, matching the runner
+    harness's own detection. Taking the first ``def`` would mistake a
+    method for the exercise function.
+    """
+    try:
+        tree = ast.parse(starter_code or "")
+    except SyntaxError:
+        return None
+    names = [
+        node.name for node in tree.body if isinstance(node, ast.FunctionDef)
+    ]
+    return names[-1] if names else None

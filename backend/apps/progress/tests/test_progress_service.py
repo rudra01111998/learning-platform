@@ -38,7 +38,7 @@ class PersistentProgressTests(TestCase):
         summary = progress_summary(self.user)
         self.assertFalse(summary["enrolled"])
         self.assertEqual(summary["completed_lessons"], 0)
-        self.assertEqual(summary["total_lessons"], 19)  # 8 Week 1 lessons + 11 module starters
+        self.assertEqual(summary["total_lessons"], 26)  # 8 Week 1 + 8 Week 2 lessons + 10 module starters
         self.assertEqual(summary["completion_percent"], 0.0)
         self.assertEqual(summary["current_streak_days"], 0)
         self.assertTrue(all(c["attempts"] == 0 for c in summary["concepts"]))

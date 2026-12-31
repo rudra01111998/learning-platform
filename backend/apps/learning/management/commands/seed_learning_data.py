@@ -1,15 +1,15 @@
-"""Seed Dushyant's AI path, a Node + React sample path and Week 1 content.
+"""Seed Dushyant's AI path, a Node + React sample path and Week 1-2 content.
 
 Run: python manage.py seed_learning_data
 The command is idempotent: running it again updates seed rows instead of
 creating duplicates. Week 1 lessons/exercises live as data in
-``apps.learning.seed_content.week1`` so content stays database-driven and
+``apps.learning.seed_content.week1`` / ``week2`` so content stays database-driven and
 other paths can ship their own seed modules.
 """
 from django.core.management.base import BaseCommand
 
 from apps.learning.models import Concept, LearningPath, Lesson, Module
-from apps.learning.seed_content import week1
+from apps.learning.seed_content import week1, week2
 from apps.practice.models import Exercise, ExerciseTestCase
 
 AI_MODULES = [
@@ -37,11 +37,11 @@ NODE_REACT_MODULES = [
 
 
 class Command(BaseCommand):
-    help = "Seed learning paths, Week 1 lessons, concepts and practice exercises."
+    help = "Seed learning paths, Week 1-2 lessons, concepts and practice exercises."
 
     def handle(self, *args, **options):
         concepts = {}
-        for key, title, description in week1.CONCEPTS:
+        for key, title, description in [*week1.CONCEPTS, *week2.CONCEPTS]:
             concepts[key], _ = Concept.objects.update_or_create(
                 key=key, defaults={"title": title, "description": description}
             )
@@ -63,26 +63,29 @@ class Command(BaseCommand):
             modules=NODE_REACT_MODULES,
         )
 
-        lessons = self._seed_week1_lessons(ai_path, concepts)
-        self._seed_week1_exercises(lessons, concepts)
+        week1_lessons = self._seed_week_lessons(ai_path, concepts, week1, 1)
+        self._seed_week_exercises(week1_lessons, concepts, week1)
+        week2_lessons = self._seed_week_lessons(ai_path, concepts, week2, 2)
+        self._seed_week_exercises(week2_lessons, concepts, week2)
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Seeded learning paths, {len(lessons)} Week 1 lessons and "
-                f"{len(week1.EXERCISES)} practice exercises."
+                f"Seeded learning paths, {len(week1_lessons)} Week 1 lessons, "
+                f"{len(week2_lessons)} Week 2 lessons and "
+                f"{len(week1.EXERCISES) + len(week2.EXERCISES)} practice exercises."
             )
         )
 
-    def _seed_week1_lessons(self, ai_path, concepts):
-        """Create/update the Week 1 lessons by sort order.
+    def _seed_week_lessons(self, ai_path, concepts, content, week_number):
+        """Create/update one week's lessons by sort order.
 
         Keying by (module, sort_order) repurposes the generic Phase 1
-        placeholder lesson as Week 1 Day 1 instead of leaving a duplicate
+        placeholder lesson as the week's first lesson instead of leaving a duplicate
         first lesson, and keeps re-runs idempotent.
         """
-        module = ai_path.modules.get(week_number=1)
+        module = ai_path.modules.get(week_number=week_number)
         lessons = {}
-        for item in week1.LESSONS:
+        for item in content.LESSONS:
             lesson = (
                 Lesson.objects.filter(module=module, sort_order=item["sort_order"])
                 .order_by("id")
@@ -106,8 +109,8 @@ class Command(BaseCommand):
             lessons[item["sort_order"]] = lesson
         return lessons
 
-    def _seed_week1_exercises(self, lessons, concepts):
-        for item in week1.EXERCISES:
+    def _seed_week_exercises(self, lessons, concepts, content):
+        for item in content.EXERCISES:
             exercise, _ = Exercise.objects.update_or_create(
                 title=item["title"],
                 defaults={
@@ -158,7 +161,7 @@ class Command(BaseCommand):
                 },
             )
             # Generic starter lesson per module, keyed by sort_order so the
-            # Week 1 seeding above can repurpose the first one in place.
+            # Week 1/2 seeding above can repurpose the first one in place.
             lesson = (
                 Lesson.objects.filter(module=module, sort_order=1)
                 .order_by("id")

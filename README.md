@@ -2,7 +2,7 @@
 
 A dynamic learning platform for Dushyant and other learners. One person can follow an AI path, another person can create a Node + React path. The aim is to learn, practise, get feedback, see weak areas and receive reminders in one place — on web and mobile.
 
-> Status: Phase 3 — Week 1 core-Python lessons and exercises are seeded, on top of real accounts, persistent progress and an isolated Python code runner. Not deployed yet; not production-hardened.
+> Status: Phase 3 — Week 1 and Week 2 core-Python lessons and exercises are seeded, on top of real accounts, persistent progress and an isolated Python code runner. Not deployed yet; not production-hardened.
 
 ## What is included now
 
@@ -99,7 +99,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:4200, register an account, enrol in the AI path, and start with the dashboard's today's task: **Week 1 Day 1: Variables, Types and Input/Output**. Read the lesson in the app, do its linked exercises (Greet the user, Age next year), mark the lesson complete, and continue lesson by lesson — no other websites needed for Week 1.
+Open http://localhost:4200, register an account, enrol in the AI path, and start with the dashboard's today's task: **Week 1 Day 1: Variables, Types and Input/Output**. Read the lesson in the app, do its linked exercises (Greet the user, Age next year), mark the lesson complete, and continue lesson by lesson — no other websites needed for Weeks 1–2. Week 2 (Python core II: OOP, inheritance, dataclasses, modules/packages, exceptions, logging, type hints and clean function design, ending in a command-line tool project) follows the same pattern: 8 seeded lessons and 20 exercises, including trap-focused practice such as the shared mutable class attribute, forgetting `super().__init__()`, dataclass mutable defaults and swallowing exceptions.
 
 > Manual runner note: locally the runner executes code in a restricted child process, but still as your OS user. That is a development-only isolation level. The Docker Compose setup is the production-shaped path; a public deployment needs a stronger sandbox (see `docs/code-runner-security.md`).
 
